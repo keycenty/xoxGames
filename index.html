@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XOX — Tic-Tac-Toe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1 class="title">XOX</h1>
+      <p class="subtitle">Tic-Tac-Toe</p>
+    </header>
+
+    <section class="stats">
+      <div class="stat-card">
+        <span class="stat-label">Level</span>
+        <span class="stat-value" id="level">1</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Score</span>
+        <span class="stat-value" id="score">0</span>
+      </div>
+      <div class="stat-card mode-badge" id="modeBadge">
+        <span class="stat-label">Mode</span>
+        <span class="stat-value" id="mode">Easy</span>
+      </div>
+    </section>
+
+    <div class="turn-indicator" id="turnIndicator">
+      <span id="turnText">Your turn — you play as <strong>X</strong></span>
+    </div>
+
+    <div class="board-wrapper">
+      <div class="board" id="board" aria-label="Tic-tac-toe game board">
+        <button type="button" class="cell" data-index="0" aria-label="Cell 1"></button>
+        <button type="button" class="cell" data-index="1" aria-label="Cell 2"></button>
+        <button type="button" class="cell" data-index="2" aria-label="Cell 3"></button>
+        <button type="button" class="cell" data-index="3" aria-label="Cell 4"></button>
+        <button type="button" class="cell" data-index="4" aria-label="Cell 5"></button>
+        <button type="button" class="cell" data-index="5" aria-label="Cell 6"></button>
+        <button type="button" class="cell" data-index="6" aria-label="Cell 7"></button>
+        <button type="button" class="cell" data-index="7" aria-label="Cell 8"></button>
+        <button type="button" class="cell" data-index="8" aria-label="Cell 9"></button>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn btn-secondary" id="btnRestart">Restart level</button>
+      <button type="button" class="btn btn-primary" id="btnNext" disabled>Next level →</button>
+    </div>
+
+    <div class="message-overlay" id="messageOverlay" hidden>
+      <div class="message-box" id="messageBox">
+        <h2 class="message-title" id="messageTitle">You won!</h2>
+        <p class="message-text" id="messageText">Congratulations! Ready for the next level?</p>
+        <div class="message-actions" id="messageActions"></div>
+      </div>
+    </div>
+
+    <div class="leaderboard-overlay" id="leaderboardOverlay" hidden>
+      <div class="leaderboard-modal">
+        <h2 class="leaderboard-title">🏆 Leaderboard</h2>
+        <p class="leaderboard-subtitle" id="leaderboardSubtitle">You passed a hard level! Enter your name to be ranked.</p>
+        <div class="name-entry" id="nameEntry">
+          <input type="text" id="playerName" placeholder="Your name" maxlength="20" autocomplete="off">
+          <button type="button" class="btn btn-primary" id="btnSubmitName">Submit</button>
+        </div>
+        <div class="leaderboard-list-wrapper" id="leaderboardListWrapper">
+          <ol class="leaderboard-list" id="leaderboardList"></ol>
+        </div>
+        <button type="button" class="btn btn-secondary btn-close-leaderboard" id="btnCloseLeaderboard">Close</button>
+      </div>
+    </div>
+
+    <button type="button" class="btn btn-ghost leaderboard-trigger" id="btnShowLeaderboard" title="View leaderboard">🏆 Leaderboard</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
